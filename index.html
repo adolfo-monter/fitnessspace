@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- MODO CLARO/OSCURO AUTOMÁTICO SEGÚN LA HORA -->
+    <!-- Oscuro: 18:00 - 05:59 | Claro: 06:00 - 17:59 -->
+    <script>
+        (function() {
+            var hour = new Date().getHours();
+            var isNightTime = hour >= 18 || hour < 6;
+            document.documentElement.setAttribute('data-theme', isNightTime ? 'dark' : 'light');
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Space | El gimnasio del barrio</title>
+    <meta name="description" content="Máquinas profesionales, resultados reales. 5 sucursales en CDMX y Morelos. No es multiclub. El mejor gimnasio del barrio.">
+    <meta name="author" content="Teratek - Software & Development (teratekapp.com)">
+    <!-- Sitio web desarrollado por Teratek App Software & Development SA de CV | https://teratekapp.com -->
+    <link rel="canonical" href="https://fitnessspace.com.mx/">
+    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+    <meta name="theme-color" content="#0A0A0A">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fitness Space | El gimnasio del barrio">
+    <meta property="og:description" content="Máquinas profesionales, resultados reales. 5 sucursales en CDMX y Morelos.">
+    <meta property="og:url" content="https://fitnessspace.com.mx/">
+    <meta property="og:locale" content="es_MX">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HealthClub",
+      "name": "Fitness Space",
+      "description": "Gimnasio de barrio con máquinas profesionales. 5 sucursales en CDMX y Morelos.",
+      "url": "https://fitnessspace.com.mx/",
+      "telephone": "+525513553541",
+      "areaServed": ["Ciudad de México", "Jiutepec"],
+      "sameAs": [
+        "https://www.instagram.com/fitnesspacemx",
+        "https://www.tiktok.com/@fitness_spacemex",
+        "https://youtube.com/@detrasdelcampeonfs"
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css?v=6">
+</head>
+<body>
+
+    <a class="skip-link" href="#inicio">Ir al contenido</a>
+
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#inicio" class="nav-logo">
+                <img src="logo/fitness-space-mark.svg" alt="" width="36" height="36">
+                <span>Fitness Space</span>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#inicio" class="nav-link active" data-i18n="nav.home">Inicio</a></li>
+                <li><a href="#nosotros" class="nav-link" data-i18n="nav.about">Nosotros</a></li>
+                <li><a href="#galeria" class="nav-link" data-i18n="nav.floor">El piso</a></li>
+                <li><a href="#podcast" class="nav-link" data-i18n="nav.podcast">Historia</a></li>
+                <li><a href="#planes" class="nav-link" data-i18n="nav.plans">Planes</a></li>
+                <li><a href="#sucursales" class="nav-link" data-i18n="nav.branches">Sucursales</a></li>
+                <li><a href="#convenios" class="nav-link" data-i18n="nav.partners">Convenios</a></li>
+                <li><a href="#contacto" class="nav-link" data-i18n="nav.contact">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-selector" title="Idioma">
+                    <svg class="nav-ico lang-plate" viewBox="0 0 32 32" aria-hidden="true">
+                        <circle class="plate-face" cx="16" cy="16" r="15"/>
+                        <circle class="plate-ring" cx="16" cy="16" r="11.5"/>
+                        <circle class="plate-hub" cx="16" cy="16" r="5.2"/>
+                        <circle class="plate-hole" cx="16" cy="16" r="2.4"/>
+                    </svg>
+                    <select id="lang-select" aria-label="Idioma">
+                        <option value="es">ES</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+
+                <button class="theme-toggle" id="theme-toggle" type="button" title="Tema: día / noche" aria-label="Cambiar tema">
+                    <svg class="nav-ico icon-sun" viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="6.2" fill="currentColor"/>
+                        <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <path d="M16 3.2v3.2M16 25.6v3.2M3.2 16h3.2M25.6 16h3.2M6.8 6.8l2.3 2.3M22.9 22.9l2.3 2.3M6.8 25.2l2.3-2.3M22.9 9.1l2.3-2.3"/>
+                        </g>
+                    </svg>
+                    <svg class="nav-ico icon-moon" viewBox="0 0 32 32" aria-hidden="true">
+                        <path fill="currentColor" d="M21.2 4.4A12.4 12.4 0 1 0 27.6 20 10 10 0 0 1 21.2 4.4Z"/>
+                    </svg>
+                </button>
+
+                <a href="https://wa.me/5215513553541?text=Hola%20Fitness%20Space,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-primary btn-sm hidden-mobile">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span data-i18n="btn.join">Quiero ser campeón</span>
+                </a>
+
+                <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero-section">
+        <div class="hero-media" aria-hidden="true">
+            <img src="https://fitnessspace.com.mx/cdn/shop/files/76A3D70C-BBA6-4BA6-A623-91D1BAE1CB60.png?v=1775658443&width=2000" alt="">
+        </div>
+        <div class="hero-overlay"></div>
+        <p class="hero-watermark">DEL BARRIO</p>
+
+        <div class="container hero-content">
+            <div class="badge">
+                <i class="fa-solid fa-bolt"></i>
+                <span data-i18n="hero.badge">No es multiclub · 5 sucursales</span>
+            </div>
+            <h1 class="hero-title">
+                <span data-i18n="hero.titleLine1">El gimnasio</span><br>
+                <span class="text-gradient" data-i18n="hero.titleLine2">del barrio.</span>
+            </h1>
+            <p class="hero-description" data-i18n="hero.description">
+                Máquinas profesionales, resultados reales. Siente la diferencia del mejor equipo del mundo en cada entrenamiento.
+            </p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5215513553541?text=Hola,%20quiero%20ser%20parte%20de%20los%20campeones" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span data-i18n="hero.btnJoin">Quiero ser parte de los campeones</span>
+                </a>
+                <a href="#sucursales" class="btn btn-outline btn-lg">
+                    <span data-i18n="hero.btnBranches">Ver sucursales</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <p class="stat-number">5</p>
+                    <p class="stat-label" data-i18n="hero.statBranches">Sucursales</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-number">CDMX</p>
+                    <p class="stat-label" data-i18n="hero.statCity">+ Morelos</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-number">100%</p>
+                    <p class="stat-label" data-i18n="hero.statLocal">Gimnasio local</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="section section-alt">
+        <div class="container">
+            <div class="grid grid-2 items-center">
+                <div class="about-media">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/una-imagen-de-pesas-o-que-inspire-algo-en-el-gym-que-solo-se-ocupe-de-la-mitad-a-la-derecha.png?v=1775626708&width=1600" alt="Equipo profesional Fitness Space" loading="lazy">
+                </div>
+                <div class="about-text">
+                    <span class="section-tag" data-i18n="about.tag">Quiénes somos</span>
+                    <h2 class="section-title" data-i18n="about.title">Somos Fitness Space</h2>
+                    <p class="text-muted" data-i18n="about.p1">
+                        Un espacio dedicado a transformar cuerpos y mentes. El mejor gimnasio del barrio. Nuestro compromiso es ayudarte a alcanzar tu mejor versión.
+                    </p>
+                    <p class="text-muted" data-i18n="about.p2">
+                        No somos una cadena de acceso compartido. Cada sucursal es su propio club: entras, entrenas y perteneces a esa casa. Próximamente en más ciudades.
+                    </p>
+                    <div class="about-pills">
+                        <span data-i18n="about.pill1">Máquinas profesionales</span>
+                        <span data-i18n="about.pill2">No es multiclub</span>
+                        <span data-i18n="about.pill3">Comunidad de campeones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="transformacion" class="section">
+        <div class="container">
+            <div class="grid grid-2 items-center transform-grid">
+                <div>
+                    <span class="section-tag" data-i18n="transform.tag">Resultados</span>
+                    <h2 class="section-title" data-i18n="transform.title">Arrastra y mira el cambio</h2>
+                    <p class="text-muted" data-i18n="transform.desc">
+                        Mueve la línea. Izquierda: el punto de partida. Derecha: el trabajo hecho. Así se ve un campeón del barrio.
+                    </p>
+                </div>
+                <div class="compare-slider" style="--pos: 50%;">
+                    <img class="compare-img compare-after" src="https://fitnessspace.com.mx/cdn/shop/files/EC3720EA-C956-4E60-B9F3-61724FA211C7.png?v=1775805503&width=1000" alt="Después" draggable="false">
+                    <div class="compare-before-wrap">
+                        <img class="compare-img compare-before" src="https://fitnessspace.com.mx/cdn/shop/files/8803AB3A-0302-48B7-95BB-AB31A887094E.png?v=1775805405&width=1000" alt="Antes" draggable="false">
+                    </div>
+                    <div class="compare-handle" aria-hidden="true">
+                        <span class="compare-line"></span>
+                        <span class="compare-knob"><i class="fa-solid fa-left-right"></i></span>
+                    </div>
+                    <span class="compare-label compare-label-before" data-i18n="transform.before">Antes</span>
+                    <span class="compare-label compare-label-after" data-i18n="transform.after">Después</span>
+                    <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="podcast" class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag" data-i18n="podcast.tag">Detrás del campeón</span>
+                <h2 class="section-title" data-i18n="podcast.title">Un camión de 3.5 toneladas lo atropelló</h2>
+                <p class="section-subtitle" data-i18n="podcast.subtitle">Esta es su historia. El podcast de Fitness Space: disciplina, barrio y gente que no se rinde.</p>
+            </div>
+            <div class="video-stage" id="podcast-player">
+                <button type="button" class="video-play" id="podcast-play" aria-label="Reproducir en esta página">
+                    <img src="https://i.ytimg.com/vi/KhasJXOHpzM/maxresdefault.jpg" alt="Detrás del campeón — episodio" width="1280" height="720">
+                    <span class="play-orb"><i class="fa-solid fa-play"></i></span>
+                    <span class="video-chip">Podcast · 43 min</span>
+                </button>
+            </div>
+            <p class="video-credit">
+                <a href="https://www.youtube.com/watch?v=KhasJXOHpzM&t=1064s" target="_blank" rel="noopener" data-i18n="podcast.watch">Ver en YouTube</a>
+                ·
+                <a href="https://youtube.com/@detrasdelcampeonfs" target="_blank" rel="noopener" data-i18n="podcast.channel">Canal Detrás del campeón</a>
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="galeria">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag" data-i18n="gallery.tag">El piso</span>
+                <h2 class="section-title" data-i18n="gallery.title">Máquinas profesionales</h2>
+                <p class="section-subtitle" data-i18n="gallery.subtitle">Iluminación, equipo y ambiente de campeón. Así se entrena en Fitness Space.</p>
+            </div>
+            <div class="gallery-grid">
+                <figure class="gallery-lg">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_7701.jpg?v=1779215567&width=1200" alt="Las Torres" loading="lazy">
+                    <figcaption>01 · Las Torres</figcaption>
+                </figure>
+                <figure class="gallery-lg">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_7720.jpg?v=1779220217&width=1200" alt="Plutarco" loading="lazy">
+                    <figcaption>02 · Plutarco</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_6182.jpg?v=1779213595&width=900" alt="Ermita" loading="lazy">
+                    <figcaption>03 · Ermita</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_6038.jpg?v=1779213361&width=900" alt="Taxqueña" loading="lazy">
+                    <figcaption>04 · Taxqueña</figcaption>
+                </figure>
+                <figure>
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/30A489F9-2129-407D-AE4C-AB2EEF5CE47D_2C413821-6DA8-4613-A806-ACB1C2409FA8.jpg?v=1779215955&width=900" alt="Jiutepec" loading="lazy">
+                    <figcaption>05 · Jiutepec</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="sucursales" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag" data-i18n="branches.tag">Ubicaciones</span>
+                <h2 class="section-title" data-i18n="branches.title">Nuestras sucursales</h2>
+                <p class="section-subtitle" data-i18n="branches.subtitle">Cinco casas. Cada una independiente: no es multiclub. Elige la tuya y entrena ahí.</p>
+            </div>
+
+            <div class="grid grid-branches">
+                <article class="glass-card branch-card">
+                    <div class="branch-image">
+                        <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_7701.jpg?v=1779215567&width=800" alt="Sucursal Las Torres" loading="lazy">
+                    </div>
+                    <div class="branch-info">
+                        <div class="branch-header">
+                            <span class="branch-num">01</span>
+                            <h3>Las Torres</h3>
+                        </div>
+                        <p><i class="fa-solid fa-location-dot"></i> C. Leiria 124, San Andrés Tetepilco, Iztapalapa, 09440 CDMX.</p>
+                        <p><i class="fa-solid fa-phone"></i> 55 1398 2269</p>
+                        <div class="map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=Calle%20Leiria%20124%20San%20Andr%C3%A9s%20Tetepilco%20Iztapalapa%2009440%20CDMX&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="Mapa Las Torres"></iframe>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Calle+Leiria+124+Iztapalapa+09440+CDMX" target="_blank" rel="noopener" class="btn btn-maps btn-sm">
+                                <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="branches.openMap">Abrir en Maps</span>
+                            </a>
+                            <a href="https://wa.me/5215513982269?text=Hola%20Las%20Torres,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card branch-card">
+                    <div class="branch-image">
+                        <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_7720.jpg?v=1779220217&width=800" alt="Sucursal Plutarco" loading="lazy">
+                    </div>
+                    <div class="branch-info">
+                        <div class="branch-header">
+                            <span class="branch-num">02</span>
+                            <h3>Plutarco</h3>
+                        </div>
+                        <p><i class="fa-solid fa-location-dot"></i> Av. Pdte. Plutarco Elías Calles 1234, Banjidal, Iztapalapa, 09450 CDMX.</p>
+                        <p><i class="fa-solid fa-phone"></i> 55 4797 8485</p>
+                        <div class="map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=Av.%20Pdte.%20Plutarco%20El%C3%ADas%20Calles%201234%20Banjidal%20Iztapalapa%2009450%20CDMX&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="Mapa Plutarco"></iframe>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Av+Pdte+Plutarco+Elias+Calles+1234+Iztapalapa+CDMX" target="_blank" rel="noopener" class="btn btn-maps btn-sm">
+                                <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="branches.openMap">Abrir en Maps</span>
+                            </a>
+                            <a href="https://wa.me/5215547978485?text=Hola%20Plutarco,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card branch-card">
+                    <div class="branch-image">
+                        <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_6182.jpg?v=1779213595&width=800" alt="Sucursal Ermita" loading="lazy">
+                    </div>
+                    <div class="branch-info">
+                        <div class="branch-header">
+                            <span class="branch-num">03</span>
+                            <h3>Ermita</h3>
+                        </div>
+                        <p><i class="fa-solid fa-location-dot"></i> Ermita Iztapalapa 370, Emperador Cacama, Iztapalapa, 09080 CDMX.</p>
+                        <p><i class="fa-solid fa-phone"></i> 55 4967 2840</p>
+                        <div class="map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=Ermita%20Iztapalapa%20370%20Emperador%20Cacama%20Iztapalapa%2009080%20CDMX&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="Mapa Ermita"></iframe>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Ermita+Iztapalapa+370+CDMX" target="_blank" rel="noopener" class="btn btn-maps btn-sm">
+                                <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="branches.openMap">Abrir en Maps</span>
+                            </a>
+                            <a href="https://wa.me/5215549672840?text=Hola%20Ermita,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card branch-card">
+                    <div class="branch-image">
+                        <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_6038.jpg?v=1779213361&width=800" alt="Sucursal Taxqueña" loading="lazy">
+                    </div>
+                    <div class="branch-info">
+                        <div class="branch-header">
+                            <span class="branch-num">04</span>
+                            <h3>Taxqueña</h3>
+                        </div>
+                        <p><i class="fa-solid fa-location-dot"></i> Cda. de las Torres 6, 2º piso, Campestre Churubusco, 04200 CDMX.</p>
+                        <p><i class="fa-solid fa-phone"></i> 55 1246 7955</p>
+                        <div class="map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=Cerrada%20de%20las%20Torres%206%20Campestre%20Churubusco%2004200%20CDMX&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="Mapa Taxqueña"></iframe>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Cerrada+de+las+Torres+6+Campestre+Churubusco+CDMX" target="_blank" rel="noopener" class="btn btn-maps btn-sm">
+                                <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="branches.openMap">Abrir en Maps</span>
+                            </a>
+                            <a href="https://wa.me/5215512467955?text=Hola%20Taxque%C3%B1a,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass-card branch-card branch-span">
+                    <div class="branch-image">
+                        <img src="https://fitnessspace.com.mx/cdn/shop/files/30A489F9-2129-407D-AE4C-AB2EEF5CE47D_2C413821-6DA8-4613-A806-ACB1C2409FA8.jpg?v=1779215955&width=800" alt="Sucursal Jiutepec" loading="lazy">
+                    </div>
+                    <div class="branch-info">
+                        <div class="branch-header">
+                            <span class="branch-num">05</span>
+                            <h3>Jiutepec</h3>
+                        </div>
+                        <p><i class="fa-solid fa-location-dot"></i> Eje Nte. Sur S/N, 1er piso, Otilio Montaño, 62577 Jiutepec, Mor.</p>
+                        <p><i class="fa-solid fa-phone"></i> 777 442 0182</p>
+                        <div class="map-wrapper">
+                            <iframe src="https://maps.google.com/maps?q=Otilio%20Monta%C3%B1o%20Jiutepec%2062577%20Morelos&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen title="Mapa Jiutepec"></iframe>
+                        </div>
+                        <div class="branch-actions">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Otilio+Montano+Jiutepec+Morelos" target="_blank" rel="noopener" class="btn btn-maps btn-sm">
+                                <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="branches.openMap">Abrir en Maps</span>
+                            </a>
+                            <a href="https://wa.me/527774420182?text=Hola%20Jiutepec,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="planes" class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag" data-i18n="plans.tag">Membresías</span>
+                <h2 class="section-title" data-i18n="plans.title">Conoce nuestros planes</h2>
+                <p class="section-subtitle" data-i18n="plans.subtitle">Elige tu sucursal, pregunta el plan que más te convenga y empieza a entrenar. Precios y promociones vigentes en piso.</p>
+            </div>
+
+            <div class="grid grid-3 gap-8">
+                <article class="glass-card plan-card">
+                    <div class="card-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                    <span class="card-tag" data-i18n="plans.p1Tag">Entrenamiento</span>
+                    <h3 class="card-title" data-i18n="plans.p1Title">Plan mensual</h3>
+                    <p class="text-muted" data-i18n="plans.p1Desc">Acceso a tu sucursal con el mejor equipo del piso. Ideal para empezar y tomar ritmo.</p>
+                    <p class="plan-note" data-i18n="plans.ask">Consulta precio en sucursal</p>
+                </article>
+                <article class="glass-card plan-card plan-featured">
+                    <div class="plan-badge" data-i18n="plans.popular">Más elegido</div>
+                    <div class="card-icon"><i class="fa-solid fa-fire"></i></div>
+                    <span class="card-tag" data-i18n="plans.p2Tag">Constancia</span>
+                    <h3 class="card-title" data-i18n="plans.p2Title">Plan trimestral</h3>
+                    <p class="text-muted" data-i18n="plans.p2Desc">Tres meses para construir hábito. Mejor valor y seguimiento real de resultados.</p>
+                    <p class="plan-note" data-i18n="plans.ask">Consulta precio en sucursal</p>
+                </article>
+                <article class="glass-card plan-card">
+                    <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
+                    <span class="card-tag" data-i18n="plans.p3Tag">Campeón</span>
+                    <h3 class="card-title" data-i18n="plans.p3Title">Plan anual</h3>
+                    <p class="text-muted" data-i18n="plans.p3Desc">El compromiso de un campeón. Entrena todo el año en tu casa Fitness Space.</p>
+                    <p class="plan-note" data-i18n="plans.ask">Consulta precio en sucursal</p>
+                </article>
+            </div>
+
+            <div class="banner-inclusive glass-card">
+                <div>
+                    <h3><i class="fa-solid fa-id-card"></i> <span data-i18n="plans.ineTitle">Para obtener acceso</span></h3>
+                    <p data-i18n="plans.ineDesc">Es obligatorio presentar INE vigente y completar el registro en sucursal.</p>
+                </div>
+                <a href="https://wa.me/5215513553541?text=Hola,%20quiero%20informaci%C3%B3n%20de%20planes" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="plans.btnWhatsapp">
+                    Preguntar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="convenios" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag" data-i18n="partners.tag">Alianzas</span>
+                <h2 class="section-title" data-i18n="partners.title">Descubre los beneficios de ser un campeón</h2>
+                <p class="section-subtitle" data-i18n="partners.subtitle">Selecciona el descuento que más te guste. Válido presentando tu credencial vigente.</p>
+            </div>
+
+            <div class="grid grid-partners">
+                <a class="glass-card partner-card" href="https://www.instagram.com/novafitshopmx" target="_blank" rel="noopener">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/8a4e6aa7-43e4-4206-9283-44216d178ff7.jpg?v=1781033289&width=800" alt="Nova Fit" loading="lazy">
+                    <div>
+                        <span class="partner-off">15%</span>
+                        <h3>Nova Fit</h3>
+                        <p data-i18n="partners.nova">15% de descuento.</p>
+                    </div>
+                </a>
+                <a class="glass-card partner-card" href="https://www.instagram.com/gabshop_23" target="_blank" rel="noopener">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/608aac79-2515-4395-a037-c93c432304ac.jpg?v=1781318169&width=800" alt="Gabs Shop" loading="lazy">
+                    <div>
+                        <span class="partner-off">15%</span>
+                        <h3>Gabs Shop</h3>
+                        <p data-i18n="partners.gabs">15% de descuento.</p>
+                    </div>
+                </a>
+                <a class="glass-card partner-card" href="https://www.facebook.com/share/1CvbgmhVCp/" target="_blank" rel="noopener">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/7c3effd8-bd1f-4566-a974-883dd5e31bec.jpg?v=1781316995&width=800" alt="Team VR" loading="lazy">
+                    <div>
+                        <span class="partner-off">20%</span>
+                        <h3>Team VR</h3>
+                        <p data-i18n="partners.vr">20% de descuento.</p>
+                    </div>
+                </a>
+                <a class="glass-card partner-card" href="https://www.instagram.com/eleazargomezbalcazar" target="_blank" rel="noopener">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/5DB0B571-582F-4F2E-9360-98640FB1E02A.png?v=1782416752&width=800" alt="Terapia Breve" loading="lazy">
+                    <div>
+                        <span class="partner-off">30%</span>
+                        <h3>Terapia Breve</h3>
+                        <p data-i18n="partners.terapia">Primera sesión gratis. 30% en sesiones normales.</p>
+                    </div>
+                </a>
+                <a class="glass-card partner-card" href="https://www.facebook.com/profile.php?id=61581565622931" target="_blank" rel="noopener">
+                    <img src="https://fitnessspace.com.mx/cdn/shop/files/B76DFFCC-7890-43C7-8CAE-11AA4D127E51.png?v=1783440247&width=800" alt="Serviline" loading="lazy">
+                    <div>
+                        <span class="partner-off">15%</span>
+                        <h3>Serviline</h3>
+                        <p data-i18n="partners.serviline">15% de descuento o hasta 3 meses sin intereses.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="promociones" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag" data-i18n="promo.tag">Vigentes</span>
+                <h2 class="section-title" data-i18n="promo.title">Promociones</h2>
+                <p class="section-subtitle" data-i18n="promo.subtitle">Lo que está corriendo ahora en piso. Pregunta en tu sucursal o por WhatsApp.</p>
+            </div>
+            <div class="promo-grid">
+                <img src="https://cdn.shopify.com/s/files/1/0981/2082/7171/files/615DF8A0-650E-4B97-B0B4-61A7C68C3F9B.png?v=1778750674" alt="Promoción Fitness Space" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0981/2082/7171/files/F8410730-7E70-4997-9897-DAA2B334BAB0.png?v=1778751506" alt="Promoción Fitness Space" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0981/2082/7171/files/255EE038-8967-4082-912D-E603ABA0827F.png?v=1778771467" alt="Promoción Fitness Space" loading="lazy">
+                <img src="https://cdn.shopify.com/s/files/1/0981/2082/7171/files/E8923C3D-477A-4A03-ADBC-6894E0562F32.png?v=1778751082" alt="Promoción Fitness Space" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="aceptamos">
+        <div class="container text-center">
+            <span class="section-tag" data-i18n="pay.tag">Pagos y accesos</span>
+            <h2 class="section-title" data-i18n="pay.title">Aceptamos</h2>
+            <p class="section-subtitle" data-i18n="pay.subtitle">Tarjetas, transferencias y pases corporativos. Confirma en sucursal.</p>
+            <div class="pay-logos">
+                <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_3227.png?v=1775803916&width=400" alt="Total Pass" loading="lazy">
+                <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_7417.jpg?v=1778776501&width=400" alt="Wellhub" loading="lazy">
+                <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_3183.png?v=1775656497&width=300" alt="Método de pago" loading="lazy">
+                <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_3184.png?v=1775656548&width=300" alt="Método de pago" loading="lazy">
+                <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_3185.png?v=1775656594&width=300" alt="Método de pago" loading="lazy">
+                <img src="https://fitnessspace.com.mx/cdn/shop/files/IMG_3188.jpg?v=1775656829&width=300" alt="Método de pago" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section id="quejas" class="section">
+        <div class="container quejas-grid">
+            <div>
+                <span class="section-tag" data-i18n="complaints.tag">Escuchamos</span>
+                <h2 class="section-title" data-i18n="complaints.title">Quejas y sugerencias</h2>
+                <p class="text-muted" data-i18n="complaints.desc">Si algo no salió bien en piso, o si tienes una idea para mejorar tu sucursal, escríbenos. Llega directo a WhatsApp.</p>
+            </div>
+            <form class="glass-card quejas-form" id="quejas-form">
+                <label>
+                    <span data-i18n="complaints.name">Nombre</span>
+                    <input type="text" name="nombre" required>
+                </label>
+                <label>
+                    <span data-i18n="complaints.email">Correo electrónico</span>
+                    <input type="email" name="email" required>
+                </label>
+                <label>
+                    <span data-i18n="complaints.phone">Teléfono</span>
+                    <input type="tel" name="telefono">
+                </label>
+                <label>
+                    <span data-i18n="complaints.message">Comentario</span>
+                    <textarea name="comentario" rows="4" required></textarea>
+                </label>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <span data-i18n="complaints.send">Enviar</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contacto" class="section cta-section">
+        <div class="container text-center">
+            <h2 class="cta-title" data-i18n="cta.title">¿Listo para ser un campeón?</h2>
+            <p class="cta-subtitle" data-i18n="cta.subtitle">Elige tu sucursal, lleva tu INE y empieza a entrenar. El barrio te está esperando.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5215513553541?text=Hola%20Fitness%20Space,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span data-i18n="cta.btnWhatsapp">Escribir por WhatsApp</span>
+                </a>
+                <a href="#sucursales" class="btn btn-outline btn-lg" data-i18n="cta.btnMap">Ver mapa de sucursales</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#inicio" class="nav-logo">
+                    <img src="logo/fitness-space-mark.svg" alt="" width="36" height="36">
+                    <span>Fitness Space</span>
+                </a>
+                <p class="text-muted" data-i18n="footer.tagline">El gimnasio del barrio. Máquinas profesionales, resultados reales.</p>
+            </div>
+            <div>
+                <h4 data-i18n="footer.follow">Síguenos</h4>
+                <div class="social-row">
+                    <a href="https://www.instagram.com/fitnesspacemx" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/18bNZd8bZP/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://youtube.com/@detrasdelcampeonfs" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.tiktok.com/@fitness_spacemex" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 data-i18n="nav.contact">Contacto</h4>
+                <p class="text-muted">WhatsApp: 55 1355 3541</p>
+                <p class="text-muted">CDMX y Jiutepec, Morelos.</p>
+                <p><a href="#quejas" data-i18n="complaints.title">Quejas y sugerencias</a></p>
+            </div>
+        </div>
+        <div class="container text-center footer-bottom">
+            <p>© 2026 Fitness Space — <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+            <p class="footer-credit">Sitio web desarrollado por <a href="https://teratekapp.com" target="_blank" rel="noopener">Teratek</a></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5215513553541?text=Hola%20Fitness%20Space,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contacto por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="js/main.js?v=5"></script>
+</body>
+</html>
